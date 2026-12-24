@@ -9,7 +9,7 @@ jobs:
 
   hyperbian:
     name: 🚀 Let HyperBian create
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       # Dispatch event to build new HyperBian image
       - name: 📲 Dispatch HyperBian build

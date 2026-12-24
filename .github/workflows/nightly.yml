@@ -21,7 +21,7 @@ jobs:
   # Check if latest commit is less than 1 day old
   check:
     name: 🔀 Check latest commit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     outputs:
       should_run: ${{ steps.check_latest_commit.outputs.code_changes_since_yesterday }}
     steps:
@@ -77,7 +77,7 @@ jobs:
     name: 🚀 Publish to GitHub
     if: ${{ needs.check.outputs.should_run == 'true' || inputs.forceRun }}
     needs: [check, linux, macos, windows]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 

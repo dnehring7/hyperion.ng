@@ -34,7 +34,8 @@ jobs:
 
   debian:
     name: ${{ matrix.os.description }}
-    runs-on: ${{ matrix.os.architecture[0] == 'amd64' && 'ubuntu-24.04' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ matrix.os.architecture[0] == 'amd64' && 'ubuntu-26.04' || 'ubuntu-26.04-arm' }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
