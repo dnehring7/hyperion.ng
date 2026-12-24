@@ -50,7 +50,7 @@ jobs:
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: 🔁 Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.5
+        uses: github/codeql-action/init@v4.39.7
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
@@ -65,7 +65,7 @@ jobs:
 
       - name: ⚡ Setup ccache
         if: ${{ matrix.language == 'cpp' }}
-        uses: hendrikmuhs/ccache-action@v1.2.26
+        uses: hendrikmuhs/ccache-action@v1.2.28
         with:
           key: ${{ runner.os }}-codeql-ccache-${{ github.ref }}
           restore-keys: |
@@ -86,7 +86,7 @@ jobs:
           CCACHE_DIR: ${{ github.workspace }}/.ccache
 
       - name: 🏃 Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v4.39.5
+        uses: github/codeql-action/analyze@v4.39.7
         with:
           category: "/language:${{ matrix.language }}"
           upload: False
@@ -110,7 +110,7 @@ jobs:
           output: sarif-results/${{ matrix.language }}.sarif
 
       - name: 📦 Upload SARIF
-        uses: github/codeql-action/upload-sarif@v4.39.5
+        uses: github/codeql-action/upload-sarif@v4.39.7
         with:
           sarif_file: sarif-results/${{ matrix.language }}.sarif
 
