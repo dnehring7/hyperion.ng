@@ -85,6 +85,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Debug support - Annotate or crop the image with borders depending on the detected black borders
 - Instructions How-To build under LibreElec
 - Update mbedTLS to v4.3.0, Update flatbuffers to v26.12.11, Update Protocol Buffers to 37.0, Update hidapi to 0.16.0, Update rpi_ws281x library
+- GitHub builds - Build armv6/armv7 with QEMU on runners that cannot execute 32-bit code, run all Linux jobs on Ubuntu 26.04 and replace the actions based on Node.js 12 and 20
 
 ## [2.2.1](https://github.com/hyperion-project/hyperion.ng/releases/tag/2.2.1) - 2026-04-06
 
